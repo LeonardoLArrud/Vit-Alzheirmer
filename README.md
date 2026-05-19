@@ -1,12 +1,12 @@
 # DA-ViT para classificacao de Alzheimer
 
-Pipeline em Python para treinar, avaliar e visualizar um modelo DA-ViT ( Deformable Multi-Head Self-Attention Vision Transformer model) em imagens de MRI, base de dados ADNI.
+Pipeline em Python para treinar, avaliar e visualizar um modelo DA-ViT do zero e pre-treinado ( Deformable Multi-Head Self-Attention Vision Transformer model) em imagens de MRI, base de dados ADNI.
 
 ## Estrutura
 
-- `main.py`: entrada unica do fluxo em ordem.
+- `main.py`: executa o fluxo completo.
 - `preparar_dados.py`: leitura das imagens e `DataLoader`.
-- `modelo_da_vit.py`: modelo DA-ViT.
+- `modelo_da_vit.py`: modelo DA-ViT do zero.
 - `embeddings_patches.py`: divisao da imagem em patches.
 - `atencao_deformavel.py`: atencao multi-head com offsets aprendiveis.
 - `treinar.py`: treino e salvamento do melhor modelo.
@@ -14,6 +14,7 @@ Pipeline em Python para treinar, avaliar e visualizar um modelo DA-ViT ( Deforma
 - `otimizacao_bayesiana.py`: busca bayesiana de hiperparametros.
 - `explicabilidade.py`: mapa de atencao.
 - `converter_adni.py`: conversao DICOM para JPEG.
+- `main_vit_pre_treinado`: usando vit pre-treinado para gerar o DA-Vit.
 
 ## Dados
 
@@ -29,15 +30,13 @@ data/
 
 ## Uso
 
-Edite as configuracoes no topo de `main.py` e rode:
-
 O fluxo executa nesta ordem:
 
-1. Conversao DICOM opcional.
-2. Otimizacao bayesiana opcional.
-3. Treino.
-4. Avaliacao.
-5. Mapa de atencao.
+1. Converte DICOM.
+2. Roda otimizacao.
+3. Treina o modelo.
+4. Avalia o modelo.
+5. Gera o mapa de atencao.
 
 ## Saidas
 
